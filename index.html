@@ -357,64 +357,42 @@
             <div class="auth-card">
                 <h2 class="auth-title">إنشاء حساب جديد</h2>
                 <form id="signupForm" class="auth-form">
-                    <!-- Country Selection (First Step) -->
                     <div class="form-group">
-                        <label for="signupCountry">البلد *</label>
-                        <select id="signupCountry" name="signupCountry" required onchange="handleCountryChange()">
-                            <option value="">اختر البلد</option>
+                        <label for="signupOrigin">أين تتواجد الآن؟ *</label>
+                        <select id="signupOrigin" name="signupOrigin" required>
+                            <option value="">اختر موقعك الحالي</option>
                             <option value="UAE">الإمارات العربية المتحدة</option>
                             <option value="KSA">المملكة العربية السعودية</option>
                             <option value="Egypt">مصر</option>
                             <option value="Sudan">السودان</option>
+                            <option value="Other">دولة أخرى</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
-                        <label for="signupFullName">الاسم الكامل *</label>
-                        <input type="text" id="signupFullName" name="signupFullName" required 
+                        <label for="signupDestination">إلى أين ترغب في إرسال الهدية؟ *</label>
+                        <input type="text" id="signupDestination" name="signupDestination" required 
+                               placeholder="اكتب المدينة أو الدولة المستهدفة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupName">الاسم الكامل *</label>
+                        <input type="text" id="signupName" name="signupName" required 
                                placeholder="أدخل اسمك الكامل">
                     </div>
                     
                     <div class="form-group">
-                        <label for="signupPhone">رقم الجوال *</label>
-                        <input type="tel" id="signupPhone" name="signupPhone" required 
-                               placeholder="أدخل رقم الجوال">
-                        <small class="phone-hint" id="phoneHint"></small>
+                        <label for="signupContact">البريد الإلكتروني أو رقم الجوال *</label>
+                        <input type="text" id="signupContact" name="signupContact" required 
+                               placeholder="example@email.com أو 05xxxxxxxx">
+                        <small class="phone-hint">يمكنك إدخال البريد الإلكتروني أو رقم الجوال للتواصل</small>
                     </div>
                     
                     <div class="form-group">
-                        <label for="signupEmail">البريد الإلكتروني (اختياري)</label>
-                        <input type="email" id="signupEmail" name="signupEmail" 
-                               placeholder="example@email.com">
-                    </div>
-                    
-                    <!-- City/State Fields (Dynamic based on country) -->
-                    <div class="form-row" id="locationFields">
-                        <div class="form-group" id="cityField">
-                            <label for="signupCity">المدينة *</label>
-                            <input type="text" id="signupCity" name="signupCity" 
-                                   placeholder="أدخل مدينتك">
-                        </div>
-                        
-                        <div class="form-group" id="stateField" style="display: none;">
-                            <label for="signupState">الولاية/المنطقة *</label>
-                            <select id="signupState" name="signupState">
-                                <option value="">اختر الولاية/المنطقة</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="signupPassword">كلمة المرور</label>
+                        <label for="signupPassword">كلمة المرور *</label>
                         <input type="password" id="signupPassword" name="signupPassword" required 
-                               placeholder="أنشئ كلمة مرور قوية" minlength="6">
+                               placeholder="كلمة مرور لا تقل عن ٦ أحرف" minlength="6">
                         <small class="password-hint">الحد الأدنى 6 أحرف</small>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="signupConfirmPassword">تأكيد كلمة المرور</label>
-                        <input type="password" id="signupConfirmPassword" name="signupConfirmPassword" required 
-                               placeholder="أعد إدخال كلمة المرور">
                     </div>
                     
                     <button type="submit" class="btn btn-primary btn-block">إنشاء حساب</button>

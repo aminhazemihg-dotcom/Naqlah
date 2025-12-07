@@ -302,126 +302,49 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     }
 });
 
-// Country-specific data
-const countryData = {
-    'Sudan': {
-        states: [
-            'الخرطوم', 'شمال دارفور', 'جنوب دارفور', 'شرق دارفور', 'غرب دارفور', 
-            'وسط دارفور', 'شمال كردفان', 'جنوب كردفان', 'النيل الأبيض', 'النيل الأزرق',
-            'البحر الأحمر', 'كسلا', 'القضارف', 'سنار', 'النيل', 'الجزيرة', 'الوحدة', 'أعالي النيل'
-        ],
-        phonePlaceholder: '09xxxxxxxx',
-        phoneHint: 'مثال: 0912345678',
-        showState: true
-    },
-    'UAE': {
-        states: [
-            'أبو ظبي', 'دبي', 'الشارقة', 'عجمان', 'أم القيوين', 'رأس الخيمة', 'الفجيرة'
-        ],
-        phonePlaceholder: '05xxxxxxxx',
-        phoneHint: 'مثال: 0501234567',
-        showState: true
-    },
-    'KSA': {
-        states: [
-            'الرياض', 'مكة المكرمة', 'المدينة المنورة', 'المنطقة الشرقية', 'القصيم',
-            'حائل', 'تبوك', 'الباحة', 'الحدود الشمالية', 'جازان', 'نجران', 'الجوف', 'عسير'
-        ],
-        phonePlaceholder: '05xxxxxxxx',
-        phoneHint: 'مثال: 0501234567',
-        showState: true
-    },
-    'Egypt': {
-        states: [
-            'القاهرة', 'الإسكندرية', 'الجيزة', 'شبرا الخيمة', 'بورسعيد', 'السويس',
-            'طنطا', 'أسيوط', 'الإسماعيلية', 'الأقصر', 'أسوان', 'دمياط', 'المنيا', 'بنها',
-            'سوهاج', 'قنا', 'بني سويف', 'كفر الشيخ', 'الفيوم', 'المنصورة', 'دمنهور', 'الزقازيق'
-        ],
-        phonePlaceholder: '01xxxxxxxxx',
-        phoneHint: 'مثال: 01234567890',
-        showState: true
-    }
-};
-
-// Handle country change
-function handleCountryChange() {
-    const country = document.getElementById('signupCountry').value;
-    const phoneInput = document.getElementById('signupPhone');
-    const phoneHint = document.getElementById('phoneHint');
-    const stateField = document.getElementById('stateField');
-    const stateSelect = document.getElementById('signupState');
-    const cityInput = document.getElementById('signupCity');
-    
-    if (!country) {
-        // Reset fields
-        phoneInput.placeholder = 'أدخل رقم الجوال';
-        if (phoneHint) phoneHint.textContent = '';
-        stateField.style.display = 'none';
-        stateSelect.innerHTML = '<option value="">اختر الولاية/المنطقة</option>';
-        cityInput.placeholder = 'أدخل مدينتك';
-        cityInput.required = true;
-        return;
-    }
-    
-    const data = countryData[country];
-    if (!data) return;
-    
-    // Update phone placeholder and hint
-    phoneInput.placeholder = data.phonePlaceholder;
-    if (phoneHint) phoneHint.textContent = data.phoneHint;
-    
-    // Update state field
-    if (data.showState) {
-        stateField.style.display = 'block';
-        stateSelect.innerHTML = '<option value="">اختر ' + (country === 'Sudan' ? 'الولاية' : 'المنطقة') + '</option>';
-        data.states.forEach(state => {
-            const option = document.createElement('option');
-            option.value = state;
-            option.textContent = state;
-            stateSelect.appendChild(option);
-        });
-        stateSelect.required = true;
-    } else {
-        stateField.style.display = 'none';
-        stateSelect.required = false;
-    }
-    
-    // Update city placeholder
-    cityInput.placeholder = 'أدخل مدينتك';
-}
-
 // Signup Form Handler
 document.getElementById('signupForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     
-    const country = document.getElementById('signupCountry').value;
-    const formData = {
-        country: country,
-        fullName: document.getElementById('signupFullName').value.trim(),
-        phoneNumber: document.getElementById('signupPhone').value.trim(),
-        email: document.getElementById('signupEmail').value.trim(),
-        city: document.getElementById('signupCity').value.trim(),
-        state: document.getElementById('signupState').value,
-        password: document.getElementById('signupPassword').value,
-        confirmPassword: document.getElementById('signupConfirmPassword').value
-    };
+    const origin = document.getElementById('signupOrigin').value;
+    const destination = document.getElementById('signupDestination').value.trim();
+    const fullName = document.getElementById('signupName').value.trim();
+    const contact = document.getElementById('signupContact').value.trim();
+    const password = document.getElementById('signupPassword').value;
     
     const errorMessage = document.getElementById('signupErrorMessage');
     errorMessage.classList.remove('show');
     
-    // Validation
-    if (!formData.country) {
-        showError(errorMessage, 'يرجى اختيار البلد');
+    if (!origin) {
+        showError(errorMessage, 'يرجى تحديد مكانك الحالي');
         return;
     }
     
-    if (formData.password !== formData.confirmPassword) {
-        showError(errorMessage, 'كلمة المرور غير متطابقة');
+    if (!destination) {
+        showError(errorMessage, 'يرجى تحديد جهة الإرسال');
         return;
     }
     
-    if (formData.password.length < 6) {
+    if (!fullName) {
+        showError(errorMessage, 'يرجى إدخال الاسم الكامل');
+        return;
+    }
+    
+    if (!contact) {
+        showError(errorMessage, 'يرجى إدخال البريد الإلكتروني أو رقم الجوال');
+        return;
+    }
+    
+    if (password.length < 6) {
         showError(errorMessage, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+        return;
+    }
+    
+    const isEmailContact = contact.includes('@');
+    const isPhoneContact = /^\+?\d{6,15}$/.test(contact);
+    
+    if (!isEmailContact && !isPhoneContact) {
+        showError(errorMessage, 'يرجى إدخال بريد إلكتروني صالح أو رقم جوال صحيح');
         return;
     }
     
@@ -430,24 +353,18 @@ document.getElementById('signupForm').addEventListener('submit', async function(
     submitBtn.textContent = 'جاري التسجيل...';
     
     try {
-        // Build city string
-        let cityString = formData.city;
-        if (formData.state) {
-            cityString += ', ' + formData.state;
-        }
-        
         const response = await fetch(`${API_BASE_URL}/users/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                full_name: formData.fullName,
-                phone_number: formData.phoneNumber,
-                country: formData.country,
-                city: cityString,
-                email: formData.email || null,
-                password_hash: formData.password
+                full_name: fullName,
+                phone_number: contact,
+                country: origin,
+                city: destination,
+                email: isEmailContact ? contact : null,
+                password_hash: password
             })
         });
         
@@ -455,9 +372,11 @@ document.getElementById('signupForm').addEventListener('submit', async function(
             const data = await response.json();
             sessionStorage.setItem('pendingUser', JSON.stringify({
                 user_id: data.user_id,
-                phone_number: formData.phoneNumber,
-                full_name: formData.fullName,
-                country: formData.country
+                phone_number: contact,
+                full_name: fullName,
+                country: origin,
+                destination: destination,
+                contact: contact
             }));
             
             // Redirect to OTP verification
@@ -472,9 +391,11 @@ document.getElementById('signupForm').addEventListener('submit', async function(
         const demoUserId = Date.now();
         sessionStorage.setItem('pendingUser', JSON.stringify({
             user_id: demoUserId,
-            phone_number: formData.phoneNumber,
-            full_name: formData.fullName,
-            country: formData.country
+            phone_number: contact,
+            full_name: fullName,
+            country: origin,
+            destination: destination,
+            contact: contact
         }));
         
         setTimeout(() => {
