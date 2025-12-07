@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقلة جيفت - المعاملات</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <div class="admin-header-content">
+                <div class="logo">
+                    <h1 onclick="window.location.href='index.html'" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+                        <span style="font-size: 1.2em;">🎁</span> نقلة جيفت
+                    </h1>
+                    <span class="admin-badge">لوحة التحكم</span>
+                </div>
+                <div class="admin-user-info">
+                    <a href="admin-dashboard.html" class="btn btn-secondary btn-small" style="text-decoration: none; display: inline-flex; align-items: center;">
+                        ← لوحة التحكم
+                    </a>
+                    <span id="adminName">مدير</span>
+                    <button class="btn btn-secondary btn-small" onclick="adminLogout()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview four-cols">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h4>إجمالي المعاملات</h4>
+                    <p class="stat-number" id="totalTransactions">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h4>إجمالي المبلغ</h4>
+                    <p class="stat-number" id="totalAmount">0.00</p>
+                    <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h4>مكتملة</h4>
+                    <p class="stat-number" id="completedTransactions">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h4>معلقة</h4>
+                    <p class="stat-number" id="pendingTransactions">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="admin-filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="البحث برقم المعاملة، رقم المستخدم، أو الاسم..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-group">
+                <select id="typeFilter" class="filter-select" onchange="applyFilters()">
+                    <option value="">جميع الأنواع</option>
+                    <option value="purchase">شراء</option>
+                    <option value="admin_adjustment">تعديل إداري</option>
+                    <option value="bonus">مكافأة</option>
+                    <option value="pending">معلق</option>
+                    <option value="refund">استرداد</option>
+                    <option value="transfer">تحويل</option>
+                </select>
+                <select id="statusFilter" class="filter-select" onchange="applyFilters()">
+                    <option value="">جميع الحالات</option>
+                    <option value="pending">معلق</option>
+                    <option value="completed">مكتمل</option>
+                    <option value="failed">فاشل</option>
+                    <option value="cancelled">ملغي</option>
+                    <option value="refunded">مسترد</option>
+                </select>
+                <select id="paymentMethodFilter" class="filter-select" onchange="applyFilters()">
+                    <option value="">جميع طرق الدفع</option>
+                    <option value="credit_card">بطاقة ائتمانية</option>
+                    <option value="debit_card">بطاقة خصم</option>
+                    <option value="bank_transfer">تحويل بنكي</option>
+                    <option value="wallet">محفظة</option>
+                    <option value="cash">نقدي</option>
+                    <option value="admin">إداري</option>
+                    <option value="bonus">مكافأة</option>
+                </select>
+            </div>
+            <div class="filter-buttons">
+                <button class="btn btn-secondary btn-small" onclick="resetFilters()">
+                    <span>🔄</span> إعادة تعيين
+                </button>
+                <button class="btn btn-primary btn-small" onclick="exportTransactions()">
+                    <span>📥</span> تصدير CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="admin-table-container">
+            <div class="table-header">
+                <h2>جميع المعاملات</h2>
+                <span class="user-count" id="transactionCount">0 معاملة</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="admin-table" id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;" onclick="sortTransactions('transaction_id')" class="sortable">الرقم ↕️</th>
+                            <th style="width: 100px;" onclick="sortTransactions('user_id')" class="sortable">رقم المستخدم ↕️</th>
+                            <th style="min-width: 150px;" onclick="sortTransactions('type')" class="sortable">النوع ↕️</th>
+                            <th style="width: 120px; text-align: right;" onclick="sortTransactions('points')" class="sortable">النقاط ↕️</th>
+                            <th style="width: 130px; text-align: right;" onclick="sortTransactions('amount')" class="sortable">المبلغ ↕️</th>
+                            <th style="min-width: 140px;" onclick="sortTransactions('payment_method')" class="sortable">طريقة الدفع ↕️</th>
+                            <th style="min-width: 120px;" onclick="sortTransactions('status')" class="sortable">الحالة ↕️</th>
+                            <th style="min-width: 180px;" onclick="sortTransactions('created_at')" class="sortable">تاريخ الإنشاء ↕️</th>
+                            <th style="width: 100px; text-align: center;">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr>
+                            <td colspan="9" class="loading">جاري تحميل المعاملات...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Transaction Details Modal -->
+    <div id="viewTransactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تفاصيل المعاملة</h2>
+                <button class="close-modal" onclick="closeViewTransactionModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <div class="detail-row">
+                        <span class="detail-label">رقم المعاملة:</span>
+                        <span class="detail-value" id="viewTransactionId"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">رقم المستخدم:</span>
+                        <span class="detail-value" id="viewUserId"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">النوع:</span>
+                        <span class="detail-value" id="viewType"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">النقاط:</span>
+                        <span class="detail-value" id="viewPoints"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">المبلغ:</span>
+                        <span class="detail-value" id="viewAmount"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">طريقة الدفع:</span>
+                        <span class="detail-value" id="viewPaymentMethod"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">الحالة:</span>
+                        <span class="detail-value" id="viewStatus"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">تاريخ الإنشاء:</span>
+                        <span class="detail-value" id="viewCreatedAt"></span>
+                    </div>
+                    <div class="detail-row" id="descriptionRow" style="display: none;">
+                        <span class="detail-label">الوصف:</span>
+                        <span class="detail-value" id="viewDescription"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewTransactionModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="footer-title">استكشف</h4>
+                <ul class="footer-links">
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">العلامة التجارية</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">قانوني</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الشحن</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الكوكيز</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">الأسئلة الشائعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#">دليل المقاسات</a></li>
+                    <li><a href="#">معلومات الشحن</a></li>
+                    <li><a href="#">الطلبات</a></li>
+                    <li><a href="#">المدفوعات</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">الرعاية اللاحقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#" target="_blank">إنستغرام</a></li>
+                    <li><a href="#" target="_blank">تيك توك</a></li>
+                    <li><a href="#" target="_blank">لينكد إن</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 نقلة في الهدايا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="admin-transactions.js"></script>
+</body>
+</html>

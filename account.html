@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابي - نقلة في الهدايا</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="company-logo" onclick="goToHome()" style="cursor: pointer;">
+                    <span class="logo-icon">🎁</span> نقلة في الهدايا
+                </h1>
+                <p class="company-tagline">وصل هديتك لأي مكان في السودان</p>
+            </div>
+            <div class="header-actions">
+                <a href="index.html" class="account-link">
+                    <span class="account-icon">🏠</span>
+                    <span class="account-text">الرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Account Info Section -->
+        <div class="account-info-card card">
+            <h2 class="section-title">معلومات الحساب</h2>
+            <div class="account-details">
+                <div class="account-detail-item">
+                    <span class="detail-label">اسم صاحب الحساب:</span>
+                    <span class="detail-value" id="accountHolderName">محمد أحمد</span>
+                </div>
+                <div class="account-detail-item">
+                    <span class="detail-label">رقم الهوية:</span>
+                    <span class="detail-value" id="accountId">#12345</span>
+                </div>
+                <div class="account-detail-item">
+                    <span class="detail-label">رقم الهاتف:</span>
+                    <span class="detail-value" id="accountPhone">0912345678</span>
+                </div>
+                <div class="account-detail-item">
+                    <span class="detail-label">البريد الإلكتروني:</span>
+                    <span class="detail-value" id="accountEmail">user@example.com</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Running Processes Section -->
+        <div class="running-processes-section">
+            <h2 class="section-title">العمليات الجارية</h2>
+            <div class="processes-list" id="processesList">
+                <!-- Process items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>حالة الهدية</h2>
+                <button class="close-modal" onclick="closeStatusModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="statusContent">
+                    <!-- Status details will be shown here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeStatusModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complain Modal -->
+    <div id="complainModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تقديم شكوى</h2>
+                <button class="close-modal" onclick="closeComplainModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="complainForm">
+                    <div class="form-group">
+                        <label for="complainType">نوع الشكوى</label>
+                        <select id="complainType" name="complainType" required>
+                            <option value="">اختر نوع الشكوى</option>
+                            <option value="delay">تأخير في التوصيل</option>
+                            <option value="damage">تلف في الهدية</option>
+                            <option value="wrong_item">هدية خاطئة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="complainDetails">تفاصيل الشكوى</label>
+                        <textarea id="complainDetails" name="complainDetails" rows="5" placeholder="أدخل تفاصيل الشكوى..." required></textarea>
+                    </div>
+                    <input type="hidden" id="complainGiftId" name="giftId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeComplainModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="submitComplain()">إرسال الشكوى</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rate Modal -->
+    <div id="rateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تقييم الخدمة</h2>
+                <button class="close-modal" onclick="closeRateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="rateForm">
+                    <div class="form-group">
+                        <label>التقييم</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <span class="star" data-rating="1">⭐</span>
+                            <span class="star" data-rating="2">⭐</span>
+                            <span class="star" data-rating="3">⭐</span>
+                            <span class="star" data-rating="4">⭐</span>
+                            <span class="star" data-rating="5">⭐</span>
+                        </div>
+                        <p class="rating-text" id="ratingText">اختر التقييم</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="rateComment">تعليق (اختياري)</label>
+                        <textarea id="rateComment" name="rateComment" rows="4" placeholder="شاركنا رأيك في الخدمة..."></textarea>
+                    </div>
+                    <input type="hidden" id="rateGiftId" name="giftId">
+                    <input type="hidden" id="selectedRating" name="rating" value="0">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRateModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="submitRate()">إرسال التقييم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="footer-title">استكشف</h4>
+                <ul class="footer-links">
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">العلامة التجارية</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">قانوني</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الشحن</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الكوكيز</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">الأسئلة الشائعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#">دليل المقاسات</a></li>
+                    <li><a href="#">معلومات الشحن</a></li>
+                    <li><a href="#">الطلبات</a></li>
+                    <li><a href="#">المدفوعات</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">الرعاية اللاحقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#" target="_blank">إنستغرام</a></li>
+                    <li><a href="#" target="_blank">تيك توك</a></li>
+                    <li><a href="#" target="_blank">لينكد إن</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 نقلة في الهدايا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="account.js"></script>
+</body>
+</html>

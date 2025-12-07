@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقلة جيفت - لوحة التحكم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <div class="admin-header-content">
+                <div class="logo">
+                    <h1 onclick="window.location.href='index.html'" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+                        <span style="font-size: 1.2em;">🎁</span> نقلة جيفت
+                    </h1>
+                    <span class="admin-badge">لوحة التحكم</span>
+                </div>
+                <div class="admin-user-info">
+                    <a href="admin-transactions.html" class="btn btn-secondary btn-small" style="text-decoration: none; display: inline-flex; align-items: center;">
+                        📊 المعاملات
+                    </a>
+                    <span id="adminName">مدير</span>
+                    <button class="btn btn-secondary btn-small" onclick="adminLogout()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <h4>إجمالي المستخدمين</h4>
+                    <p class="stat-number" id="totalUsers">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h4>إجمالي الرصيد</h4>
+                    <p class="stat-number" id="totalBalance">0.00</p>
+                    <span class="currency">ريال</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h4>المعاملات</h4>
+                    <p class="stat-number" id="totalTransactions">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="admin-filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="البحث بالاسم، رقم الجوال، المدينة، أو الدولة..." class="search-input">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-buttons">
+                <button class="btn btn-secondary btn-small" onclick="resetFilters()" title="إعادة تعيين جميع الفلاتر">
+                    <span>🔄</span> إعادة تعيين
+                </button>
+                <button class="btn btn-primary btn-small" onclick="exportData()" title="تصدير بيانات المستخدمين إلى CSV">
+                    <span>📥</span> تصدير CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="admin-table-container">
+            <div class="table-header">
+                <h2>جميع المستخدمين</h2>
+                <span class="user-count" id="userCount">0 مستخدم</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="admin-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;" onclick="sortTable('user_id')" class="sortable">الرقم ↕️</th>
+                            <th style="min-width: 180px;" onclick="sortTable('full_name')" class="sortable">الاسم الكامل ↕️</th>
+                            <th style="min-width: 140px;">رقم الجوال</th>
+                            <th style="min-width: 200px;" onclick="sortTable('city')" class="sortable">الموقع ↕️</th>
+                            <th style="width: 120px; text-align: right;" onclick="sortTable('wallet_balance')" class="sortable">الرصيد ↕️</th>
+                            <th style="width: 120px; text-align: right;" onclick="sortTable('wallet_pending')" class="sortable">معلق ↕️</th>
+                            <th style="width: 120px; text-align: right;" onclick="sortTable('wallet_bonus')" class="sortable">مكافأة ↕️</th>
+                            <th style="min-width: 160px;" onclick="sortTable('created_at')" class="sortable">تاريخ الإنشاء ↕️</th>
+                            <th style="width: 180px; text-align: center;">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="9" class="loading">جاري تحميل المستخدمين...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Points Modal -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل نقاط المستخدم</h2>
+                <button class="close-modal" onclick="closeEditUserModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-info-display">
+                    <h3 id="editUserName"></h3>
+                    <p id="editUserPhone"></p>
+                    <p id="editUserLocation"></p>
+                </div>
+                
+                <div class="points-edit-form">
+                    <div class="form-group">
+                        <label for="editBalance">رصيد المحفظة (ريال)</label>
+                        <input type="number" id="editBalance" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPending">المبلغ المعلق (ريال)</label>
+                        <input type="number" id="editPending" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBonus">مبلغ المكافأة (ريال)</label>
+                        <input type="number" id="editBonus" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDescription">السبب/الوصف</label>
+                        <textarea id="editDescription" rows="3" placeholder="أدخل سبب التعديل..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditUserModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveUserPoints()">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View User Details Modal -->
+    <div id="viewUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تفاصيل المستخدم</h2>
+                <button class="close-modal" onclick="closeViewUserModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <div class="detail-row">
+                        <span class="detail-label">رقم المستخدم:</span>
+                        <span class="detail-value" id="viewUserId"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">الاسم الكامل:</span>
+                        <span class="detail-value" id="viewUserName"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">رقم الجوال:</span>
+                        <span class="detail-value" id="viewUserPhone"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">الدولة:</span>
+                        <span class="detail-value" id="viewUserCountry"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">المدينة:</span>
+                        <span class="detail-value" id="viewUserCity"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">تاريخ الإنشاء:</span>
+                        <span class="detail-value" id="viewUserCreated"></span>
+                    </div>
+                </div>
+                
+                <div class="wallet-summary">
+                    <h3>ملخص المحفظة</h3>
+                    <div class="wallet-summary-grid">
+                        <div class="wallet-item">
+                            <span class="wallet-label">الرصيد:</span>
+                            <span class="wallet-value" id="viewBalance">0.00 ريال</span>
+                        </div>
+                        <div class="wallet-item">
+                            <span class="wallet-label">معلق:</span>
+                            <span class="wallet-value" id="viewPending">0.00 ريال</span>
+                        </div>
+                        <div class="wallet-item">
+                            <span class="wallet-label">مكافأة:</span>
+                            <span class="wallet-value" id="viewBonus">0.00 ريال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transaction-history-section">
+                    <h3>سجل المعاملات</h3>
+                    <div id="userTransactionList" class="transaction-list">
+                        <p class="no-transactions">جاري تحميل المعاملات...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeViewUserModal()">إغلاق</button>
+                <button class="btn btn-primary" onclick="openEditFromView()">تعديل النقاط</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="footer-title">استكشف</h4>
+                <ul class="footer-links">
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">العلامة التجارية</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">قانوني</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الشحن</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الكوكيز</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">الأسئلة الشائعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#">دليل المقاسات</a></li>
+                    <li><a href="#">معلومات الشحن</a></li>
+                    <li><a href="#">الطلبات</a></li>
+                    <li><a href="#">المدفوعات</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">الرعاية اللاحقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#" target="_blank">إنستغرام</a></li>
+                    <li><a href="#" target="_blank">تيك توك</a></li>
+                    <li><a href="#" target="_blank">لينكد إن</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 نقلة في الهدايا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

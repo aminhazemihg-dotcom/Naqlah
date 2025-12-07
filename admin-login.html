@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقلة جيفت - تسجيل دخول المدير</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="register-card">
+            <div class="logo">
+                <h1 onclick="window.location.href='index.html'" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+                    <span style="font-size: 1.2em;">🎁</span> نقلة جيفت
+                </h1>
+                <p>لوحة التحكم</p>
+            </div>
+            
+            <form id="adminLoginForm" class="register-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" name="username" required placeholder="أدخل اسم المستخدم" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" required placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+            </form>
+            
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="footer-title">استكشف</h4>
+                <ul class="footer-links">
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">العلامة التجارية</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">قانوني</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الشحن</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الكوكيز</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">الأسئلة الشائعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#">دليل المقاسات</a></li>
+                    <li><a href="#">معلومات الشحن</a></li>
+                    <li><a href="#">الطلبات</a></li>
+                    <li><a href="#">المدفوعات</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">الرعاية اللاحقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#" target="_blank">إنستغرام</a></li>
+                    <li><a href="#" target="_blank">تيك توك</a></li>
+                    <li><a href="#" target="_blank">لينكد إن</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 نقلة في الهدايا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقلة في الهدايا - وصل هديتك لأي مكان في السودان</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="company-logo" onclick="goToHome()" style="cursor: pointer;">
+                    <span class="logo-icon">🎁</span> نقلة في الهدايا
+                </h1>
+                <p class="company-tagline">وصل هديتك لأي مكان في السودان</p>
+                <div class="social-media">
+                    <a href="#" class="social-link">فيسبوك</a>
+                    <span class="social-separator">-</span>
+                    <a href="#" class="social-link">إنستغرام</a>
+                    <span class="social-separator">-</span>
+                    <a href="#" class="social-link">تيك توك</a>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- Desktop Navigation Links (visible on desktop only when logged in) -->
+                <a href="#" class="header-nav-link desktop-only" id="aboutLink" style="display: none;" onclick="event.preventDefault(); showAbout();">
+                    من نحن
+                </a>
+                <a href="#" class="header-nav-link desktop-only" id="contactLink" style="display: none;" onclick="event.preventDefault(); showContact();">
+                    تواصل معنا
+                </a>
+                <a href="#" class="header-nav-link desktop-only" id="sendGiftLink" style="display: none;" onclick="event.preventDefault(); openMakeGiftModal();">
+                    أرسل هدية
+                </a>
+                <!-- Logout Link (visible when logged in) -->
+                <a href="#" class="logout-link" id="logoutLink" style="display: none;" onclick="event.preventDefault(); logout();">
+                    تسجيل الخروج
+                </a>
+                <!-- Sign In Link (visible when NOT logged in) -->
+                <a href="#" class="signin-link" id="signInLink" onclick="event.preventDefault(); scrollToLogin();">
+                    تسجيل الدخول
+                </a>
+                <!-- Hamburger Menu Button (visible when logged in) -->
+                <button class="hamburger-menu" id="hamburgerMenu" style="display: none;" onclick="toggleSidebar()" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <h3>القائمة</h3>
+            <button class="close-sidebar" onclick="closeSidebar()" aria-label="إغلاق">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link" onclick="event.preventDefault(); closeSidebar(); showAbout();">
+                <span class="sidebar-icon">ℹ️</span>
+                <span>من نحن</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="event.preventDefault(); closeSidebar(); showContact();">
+                <span class="sidebar-icon">📞</span>
+                <span>تواصل معنا</span>
+            </a>
+            <a href="#" class="sidebar-link" onclick="event.preventDefault(); closeSidebar(); openMakeGiftModal();">
+                <span class="sidebar-icon">🎁</span>
+                <span>أرسل هدية</span>
+            </a>
+            <a href="account.html" class="sidebar-link" onclick="closeSidebar();">
+                <span class="sidebar-icon">👤</span>
+                <span>حسابي</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Wallet Section (Shown by default) -->
+    <section class="wallet-section" id="walletSection">
+        <div class="wallet-container">
+            <!-- User Info -->
+            <div class="user-welcome" id="welcomeSection" style="display: none;">
+                <h2 class="welcome-text">مرحباً بك في نقلة في الهدايا</h2>
+            </div>
+
+            <!-- Combined Wallet & Points Card -->
+            <!-- Points Available Label -->
+            <div class="points-label-container">
+                <h3 class="points-available-label">رصيد النقاط المتاح</h3>
+            </div>
+            
+            <div class="wallet-card combined-balance">
+                <div class="wallet-icon-section">
+                    <div class="wallet-icon-large" onclick="openMakeGiftModal()" style="cursor: pointer;">🎁</div>
+                    <span class="send-gift-text" onclick="openMakeGiftModal()" style="cursor: pointer;">أرسل هدية</span>
+                </div>
+                <div class="wallet-info-large">
+                    <p class="points-amount-large" id="pointsBalance">500</p>
+                    <span class="points-unit">SNGP</span>
+                </div>
+                <div class="points-conversion-info">
+                    <p class="conversion-text" id="conversionText">النقطة بتساوي 1 فلس</p>
+                </div>
+            </div>
+            
+            <!-- Wallet Action Buttons -->
+            <div class="wallet-action-buttons">
+                <button class="action-btn" onclick="openBuyPointsModal()">
+                    <span class="action-icon">➕</span>
+                    <span class="action-text">اشحن نقاط</span>
+                </button>
+                <button class="action-btn" onclick="convertPoints()">
+                    <span class="action-icon">🔄</span>
+                    <span class="action-text">حول نقاط</span>
+                </button>
+                <button class="action-btn" onclick="withdrawPoints()">
+                    <span class="action-icon">💸</span>
+                    <span class="action-text">اسحب نقاط</span>
+                </button>
+            </div>
+            
+            <!-- Active Operations -->
+            <div class="active-operations">
+                <h2 class="section-title">عمليات جارية</h2>
+                <div class="operations-list" id="activeOperationsList">
+                    <div class="operation-item">
+                        <div class="operation-icon">⏳</div>
+                        <div class="operation-info">
+                            <h4>طلب استبدال قيد المراجعة</h4>
+                            <p class="operation-details">200 نقطة - نقدي</p>
+                            <small class="operation-date">منذ ساعتين</small>
+                        </div>
+                        <div class="operation-status pending">قيد المراجعة</div>
+                    </div>
+                    <div class="operation-item">
+                        <div class="operation-icon">📦</div>
+                        <div class="operation-info">
+                            <h4>هدية قيد التوصيل</h4>
+                            <p class="operation-details">500 نقطة - هدية</p>
+                            <small class="operation-date">منذ يوم</small>
+                        </div>
+                        <div class="operation-status processing">قيد التوصيل</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Welcome Message (Hidden when logged in) -->
+            <div class="welcome-message-card" id="welcomeMessageCard">
+                <h3>🎉 رصيد ترحيبي مجاني!</h3>
+                <p>سجل الآن واحصل على <strong>500 نقطة</strong> مجاناً لتبدأ في إرسال الهدايا.</p>
+            </div>
+            
+            <!-- Wallet Actions (Hidden when logged in) -->
+            <div class="wallet-actions" id="walletActions">
+                <button class="btn btn-primary btn-large" onclick="showSignup()">
+                    <span class="btn-icon">📝</span>
+                    سجل الآن واحصل على الرصيد المجاني
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="showLogin()">
+                    <span class="btn-icon">🔐</span>
+                    تسجيل الدخول
+                </button>
+            </div>
+            
+            <!-- Transaction History -->
+            <div class="transaction-history">
+                <h2>سجل المعاملات</h2>
+                <div id="transactionList" class="transaction-list">
+                    <p class="no-transactions">لا توجد معاملات بعد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy Points Modal -->
+    <div id="buyPointsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>شراء نقاط</h2>
+                <button class="close-modal" onclick="closeBuyPointsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="points-packages">
+                    <div class="package-card" onclick="selectPackage(50)">
+                        <h3>50 نقطة</h3>
+                        <p class="package-price">50 جنيه</p>
+                        <span class="package-bonus">+5 مكافأة</span>
+                    </div>
+                    <div class="package-card" onclick="selectPackage(100)">
+                        <h3>100 نقطة</h3>
+                        <p class="package-price">100 جنيه</p>
+                        <span class="package-bonus">+15 مكافأة</span>
+                    </div>
+                    <div class="package-card" onclick="selectPackage(200)">
+                        <h3>200 نقطة</h3>
+                        <p class="package-price">200 جنيه</p>
+                        <span class="package-bonus">+35 مكافأة</span>
+                    </div>
+                    <div class="package-card" onclick="selectPackage(500)">
+                        <h3>500 نقطة</h3>
+                        <p class="package-price">500 جنيه</p>
+                        <span class="package-bonus">+100 مكافأة</span>
+                    </div>
+                </div>
+                
+                <div class="custom-amount">
+                    <label for="customAmount">أو أدخل مبلغ مخصص:</label>
+                    <input type="number" id="customAmount" placeholder="أدخل المبلغ (الحد الأدنى: 10)" min="10" step="10">
+                </div>
+                
+                <div class="selected-package-info" id="selectedPackageInfo"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBuyPointsModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="processPurchase()">تأكيد الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Make Gift Modal -->
+    <div id="makeGiftModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎁 لنصنع هديتك</h2>
+                <button class="close-modal" onclick="closeMakeGiftModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="makeGiftForm" onsubmit="handleGiftFormSubmit(event)">
+                    <!-- Beneficiary Details Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">تفاصيل المستفيد</h3>
+                        
+                        <div class="form-group">
+                            <label for="beneficiaryName">الاسم الكامل *</label>
+                            <input type="text" id="beneficiaryName" name="beneficiaryName" placeholder="أدخل الاسم الكامل" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="beneficiaryPhone">رقم الهاتف *</label>
+                            <input type="tel" id="beneficiaryPhone" name="beneficiaryPhone" placeholder="09xxxxxxxx" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="beneficiaryState">الولاية *</label>
+                            <select id="beneficiaryState" name="beneficiaryState" required>
+                                <option value="">اختر الولاية</option>
+                                <option value="khartoum">الخرطوم</option>
+                                <option value="north_kordofan">شمال كردفان</option>
+                                <option value="south_kordofan">جنوب كردفان</option>
+                                <option value="west_kordofan">غرب كردفان</option>
+                                <option value="kassala">كسلا</option>
+                                <option value="al_gazira">الجزيرة</option>
+                                <option value="white_nile">النيل الأبيض</option>
+                                <option value="blue_nile">النيل الأزرق</option>
+                                <option value="northern">الشمالية</option>
+                                <option value="red_sea">البحر الأحمر</option>
+                                <option value="gedaref">القضارف</option>
+                                <option value="sennar">سنار</option>
+                                <option value="north_darfur">شمال دارفور</option>
+                                <option value="south_darfur">جنوب دارفور</option>
+                                <option value="east_darfur">شرق دارفور</option>
+                                <option value="west_darfur">غرب دارفور</option>
+                                <option value="central_darfur">وسط دارفور</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="beneficiaryAddress">العنوان *</label>
+                            <textarea id="beneficiaryAddress" name="beneficiaryAddress" rows="3" placeholder="أدخل العنوان التفصيلي" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Gift Type Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">نوع الهدية</h3>
+                        
+                        <div class="gift-type-options">
+                            <div class="gift-type-card" onclick="selectGiftType('cash')">
+                                <input type="radio" id="giftTypeCash" name="giftType" value="cash" required>
+                                <label for="giftTypeCash">
+                                    <span class="gift-icon">💰</span>
+                                    <span class="gift-label">نقدي</span>
+                                </label>
+                            </div>
+                            
+                            <div class="gift-type-card" onclick="selectGiftType('gift')">
+                                <input type="radio" id="giftTypeGift" name="giftType" value="gift" required>
+                                <label for="giftTypeGift">
+                                    <span class="gift-icon">🎁</span>
+                                    <span class="gift-label">هدية</span>
+                                </label>
+                            </div>
+                            
+                            <div class="gift-type-card" onclick="selectGiftType('credit')">
+                                <input type="radio" id="giftTypeCredit" name="giftType" value="credit" required>
+                                <label for="giftTypeCredit">
+                                    <span class="gift-icon">💳</span>
+                                    <span class="gift-label">رصيد</span>
+                                </label>
+                            </div>
+                            
+                            <div class="gift-type-card" onclick="selectGiftType('transfer')">
+                                <input type="radio" id="giftTypeTransfer" name="giftType" value="transfer" required>
+                                <label for="giftTypeTransfer">
+                                    <span class="gift-icon">🔄</span>
+                                    <span class="gift-label">تحويل</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeMakeGiftModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="proceedGift()">متابعة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <section class="auth-section" id="loginSection">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">تسجيل الدخول</h2>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginIdentifier">البريد الإلكتروني أو رقم الجوال</label>
+                        <input type="text" id="loginIdentifier" name="loginIdentifier" required 
+                               placeholder="أدخل بريدك الإلكتروني أو رقم جوالك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">كلمة المرور</label>
+                        <input type="password" id="loginPassword" name="loginPassword" required 
+                               placeholder="أدخل كلمة المرور">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>ليس لديك حساب؟ <a href="#" onclick="showSignup()">سجل الآن</a></p>
+                </div>
+                
+                <div id="loginErrorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section (Hidden by default) -->
+    <section class="auth-section" id="signupSection" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">إنشاء حساب جديد</h2>
+                <form id="signupForm" class="auth-form">
+                    <!-- Country Selection (First Step) -->
+                    <div class="form-group">
+                        <label for="signupCountry">البلد *</label>
+                        <select id="signupCountry" name="signupCountry" required onchange="handleCountryChange()">
+                            <option value="">اختر البلد</option>
+                            <option value="UAE">الإمارات العربية المتحدة</option>
+                            <option value="KSA">المملكة العربية السعودية</option>
+                            <option value="Egypt">مصر</option>
+                            <option value="Sudan">السودان</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupFullName">الاسم الكامل *</label>
+                        <input type="text" id="signupFullName" name="signupFullName" required 
+                               placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPhone">رقم الجوال *</label>
+                        <input type="tel" id="signupPhone" name="signupPhone" required 
+                               placeholder="أدخل رقم الجوال">
+                        <small class="phone-hint" id="phoneHint"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">البريد الإلكتروني (اختياري)</label>
+                        <input type="email" id="signupEmail" name="signupEmail" 
+                               placeholder="example@email.com">
+                    </div>
+                    
+                    <!-- City/State Fields (Dynamic based on country) -->
+                    <div class="form-row" id="locationFields">
+                        <div class="form-group" id="cityField">
+                            <label for="signupCity">المدينة *</label>
+                            <input type="text" id="signupCity" name="signupCity" 
+                                   placeholder="أدخل مدينتك">
+                        </div>
+                        
+                        <div class="form-group" id="stateField" style="display: none;">
+                            <label for="signupState">الولاية/المنطقة *</label>
+                            <select id="signupState" name="signupState">
+                                <option value="">اختر الولاية/المنطقة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">كلمة المرور</label>
+                        <input type="password" id="signupPassword" name="signupPassword" required 
+                               placeholder="أنشئ كلمة مرور قوية" minlength="6">
+                        <small class="password-hint">الحد الأدنى 6 أحرف</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">تأكيد كلمة المرور</label>
+                        <input type="password" id="signupConfirmPassword" name="signupConfirmPassword" required 
+                               placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">إنشاء حساب</button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>لديك حساب بالفعل؟ <a href="#" onclick="showLogin()">سجل الدخول</a></p>
+                </div>
+                
+                <div id="signupErrorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 class="footer-title">استكشف</h4>
+                <ul class="footer-links">
+                    <li><a href="#">المجموعات</a></li>
+                    <li><a href="#">العلامة التجارية</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                    <li><a href="#">الوظائف</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">قانوني</h4>
+                <ul class="footer-links">
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الشحن</a></li>
+                    <li><a href="#">سياسة الاسترداد</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">سياسة الكوكيز</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">الأسئلة الشائعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#">دليل المقاسات</a></li>
+                    <li><a href="#">معلومات الشحن</a></li>
+                    <li><a href="#">الطلبات</a></li>
+                    <li><a href="#">المدفوعات</a></li>
+                    <li><a href="#">الإرجاع والاستبدال</a></li>
+                    <li><a href="#">الرعاية اللاحقة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#" target="_blank">إنستغرام</a></li>
+                    <li><a href="#" target="_blank">تيك توك</a></li>
+                    <li><a href="#" target="_blank">لينكد إن</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 نقلة في الهدايا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
